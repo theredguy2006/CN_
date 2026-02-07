@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IP/MAC Address Validator</title>
+    <style>
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 4px solid #8a2be2;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        h1 {
+            color: #9d4edd;
+            border-bottom: 2px solid #8a2be2;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .form-group {
+            margin: 25px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #b19cd9;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            background: #2d2d2d;
+            border: 2px solid #444;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: all 0.3s;
+        }
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #8a2be2;
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.3);
+        }
+        button {
+            background: linear-gradient(135deg, #8a2be2, #9d4edd);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #7a1bd2, #8a3dcc);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .button-group {
+            margin: 25px 0;
+        }
+        .generate-buttons {
+            background: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px solid #444;
+        }
+        .generate-buttons h3 {
+            margin-top: 0;
+            color: #9d4edd;
+        }
+        .generate-btn {
+            background: linear-gradient(135deg, #2e8b57, #4CAF50);
+        }
+        .generate-btn:hover {
+            background: linear-gradient(135deg, #267349, #3d8b40);
+        }
+        .examples {
+            background: #2d2d2d;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            border: 1px solid #444;
+            {% if result %}display: none;{% endif %}
+        }
+        .result-container {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            background: {% if result and result.is_valid %}#1a3c1a{% else %}#2d1a1a{% endif %};
+            border-left: 5px solid {% if result and result.is_valid %}#4CAF50{% else %}#F44336{% endif %};
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .status-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-right: 15px;
+            background: {% if result and result.is_valid %}#4CAF50{% else %}#F44336{% endif %};
+        }
+        .type-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            background: #444;
+            font-size: 14px;
+        }
+        .result-details {
+            margin-top: 20px;
+        }
+        .detail-row {
+            margin: 10px 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+        }
+        .detail-label {
+            font-weight: bold;
+            color: #b19cd9;
+            display: inline-block;
+            width: 150px;
+        }
+        .corrected-box {
+            background: rgba(255, 193, 7, 0.1);
+            border: 2px dashed #FFC107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        .use-corrected-btn {
+            background: #FFC107;
+            color: #333;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .use-corrected-btn:hover {
+            background: #FFB300;
+        }
+        .project-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #888;
+            font-size: 14px;
+        }
+        .error-details {
+            color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.1);
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            border-left: 3px solid #ff6b6b;
+        }
+        .random-note {
+            color: #4CAF50;
+            font-style: italic;
+            background: rgba(76, 175, 80, 0.1);
+            padding: 5px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 IP/MAC Address Validator</h1>
+        <p>A Computer Networks Project for validating IPv4, IPv6, and MAC addresses</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="address">Enter IP or MAC Address:</label>
+                <input type="text" id="address" name="address" 
+                       value="{{ address_input }}"
+                       placeholder="e.g., 192.168.1.1, 2001:db8::1, or 00:1A:2B:3C:4D:5E"
+                       required autofocus>
+            </div>
+            
+            <div class="button-group">
+                <button type="submit">🔍 Validate Address</button>
+                <button type="button" onclick="clearForm()">🗑️ Clear</button>
+            </div>
+            
+            <div class="generate-buttons">
+                <h3>🎲 Generate Random Address:</h3>
+                <button type="submit" name="generate_random" class="generate-btn">🎲 Random (Any Type)</button>
+                <button type="submit" name="generate_ipv4" value="ipv4" class="generate-btn">📱 Random IPv4</button>
+                <button type="submit" name="generate_ipv6" value="ipv6" class="generate-btn">🌐 Random IPv6</button>
+                <button type="submit" name="generate_mac" value="mac" class="generate-btn">🔗 Random MAC</button>
+            </div>
+        </form>
+        
+        <div class="examples" id="examples">
+            <p><strong>💡 Try these examples:</strong></p>
+            <p>• <strong>IPv4:</strong> 192.168.1.1, 10.0.0.1, 8.8.8.8, 127.0.0.1</p>
+            <p>• <strong>IPv6:</strong> 2001:db8::1, fe80::1, ::1, fd00::1</p>
+            <p>• <strong>MAC:</strong> 00:1A:2B:3C:4D:5E, AA-BB-CC-DD-EE-FF, AABB.CCDD.EEFF, 001122334455</p>
+        </div>
+        
+        {% if result %}
+        <div class="result-container">
+            <div class="result-header">
+                <div class="status-badge">
+                    {% if result.is_valid %}✅ VALID{% else %}❌ INVALID{% endif %}
+                </div>
+                <div class="type-badge">{{ result.type }}</div>
+                {% if '[Randomly Generated]' in result.message %}
+                    <span class="random-note">🎲 Randomly Generated</span>
+                {% endif %}
+            </div>
+            
+            <div class="result-details">
+                <div class="detail-row">
+                    <span class="detail-label">Original Input:</span>
+                    <code style="font-size: 16px; color: #fff;">{{ result.input }}</code>
+                </div>
+                
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span style="color: {% if result.is_valid %}#4CAF50{% else %}#F44336{% endif %}; font-weight: bold;">
+                        {{ result.status }}
+                    </span>
+                </div>
+                
+                {% if result.message %}
+                <div class="detail-row">
+                    <span class="detail-label">Message:</span>
+                    <span>{{ result.message }}</span>
+                </div>
+                {% endif %}
+                
+                {% if result.corrected and not result.is_valid %}
+                <div class="corrected-box">
+                    <p><strong>🛠️ Suggested Correction:</strong></p>
+                    <code style="font-size: 18px; color: #FFC107; font-weight: bold;">{{ result.corrected }}</code>
+                    <br>
+                    <button class="use-corrected-btn" onclick="useCorrectedVersion('{{ result.corrected }}')">
+                        📋 Use This Corrected Version
+                    </button>
+                </div>
+                {% endif %}
+                
+                {% if result.corrected and result.is_valid %}
+                <div class="detail-row">
+                    <span class="detail-label">Normalized:</span>
+                    <code style="color: #4CAF50;">{{ result.corrected }}</code>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="project-info">
+            <p>📚 <strong>Computer Networks Project</strong> | Validates IPv4 (RFC 791), IPv6 (RFC 2460), and MAC addresses</p>
+            <p>🎨 Dark theme with purple accents | 🎲 Random address generator | 🔧 Auto-correction suggestions</p>
+        </div>
+    </div>
+
+    <script>
+        // Hide examples when there's a result
+        {% if result %}
+        document.getElementById('examples').style.display = 'none';
+        {% endif %}
+        
+        // Function to clear the form
+        function clearForm() {
+            document.querySelector('input[name="address"]').value = '';
+            document.getElementById('examples').style.display = 'block';
+            // Hide result if visible
+            const resultDiv = document.querySelector('.result-container');
+            if (resultDiv) {
+                resultDiv.style.display = 'none';
+            }
+        }
+        
+        // Function to use corrected version
+        function useCorrectedVersion(correctedAddress) {
+            document.querySelector('input[name="address"]').value = correctedAddress;
+            // Auto-submit the form
+            document.querySelector('form').submit();
+        }
+        
+        // Focus on input field
+        document.querySelector('input[name="address"]').focus();
+        
+        // Handle specific random generation
+        document.querySelectorAll('[name^="generate_"]').forEach(button => {
+            if (button.name !== 'generate_random') {
+                button.addEventListener('click', function(e) {
+                    // Set hidden input for specific type
+                    const hiddenInput = document.createElement('input');
+                    hiddenInput.type = 'hidden';
+                    hiddenInput.name = 'generate_random';
+                    hiddenInput.value = this.value;
+                    this.closest('form').appendChild(hiddenInput);
+                });
+            }
+        });
+        
+        // Prevent form submission on Enter if we want to show examples
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target.id === 'address') {
+                document.getElementById('examples').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>

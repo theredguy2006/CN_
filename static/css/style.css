@@ -1,0 +1,225 @@
+/* 
+Custom CSS for IP/MAC Address Validator
+Dark theme with purple accents for Computer Networks project
+*/
+
+:root {
+    --purple-primary: #8a2be2;      /* Primary purple */
+    --purple-light: #9d4edd;        /* Light purple for highlights */
+    --purple-dark: #6a0dad;         /* Dark purple for borders */
+    --purple-glow: rgba(138, 43, 226, 0.4); /* Glow effect */
+    --dark-bg: #121212;             /* Dark background */
+    --darker-bg: #0a0a0a;           /* Even darker for contrast */
+    --card-bg: #1e1e1e;             /* Card background */
+    --text-primary: #e0e0e0;        /* Primary text */
+    --text-secondary: #b0b0b0;      /* Secondary text */
+    --success-color: #28a745;       /* Green for valid */
+    --error-color: #dc3545;         /* Red for invalid */
+    --warning-color: #ffc107;       /* Yellow for warnings */
+}
+
+/* Apply dark theme to entire page */
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Purple accent overrides for Bootstrap */
+.btn-primary {
+    background-color: var(--purple-primary);
+    border-color: var(--purple-primary);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+    background-color: var(--purple-dark);
+    border-color: var(--purple-dark);
+}
+
+.btn-outline-primary {
+    color: var(--purple-primary);
+    border-color: var(--purple-primary);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--purple-primary);
+    border-color: var(--purple-primary);
+}
+
+.form-control:focus {
+    border-color: var(--purple-light);
+    box-shadow: 0 0 0 0.25rem var(--purple-glow);
+}
+
+/* Custom card styling */
+.validation-card {
+    background-color: var(--card-bg);
+    border: 1px solid #333;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Result panel styling */
+.result-panel {
+    border-left: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.result-panel.valid {
+    border-left-color: var(--success-color);
+    background: linear-gradient(to right, rgba(40, 167, 69, 0.1), transparent);
+}
+
+.result-panel.invalid {
+    border-left-color: var(--error-color);
+    background: linear-gradient(to right, rgba(220, 53, 69, 0.1), transparent);
+}
+
+/* Type badge styling */
+.type-badge {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.type-badge.ipv4 {
+    background-color: #4a6fa5;
+    color: white;
+}
+
+.type-badge.ipv6 {
+    background-color: #2e8b57;
+    color: white;
+}
+
+.type-badge.mac {
+    background-color: var(--purple-dark);
+    color: white;
+}
+
+/* Status indicators */
+.status-valid {
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+.status-invalid {
+    color: var(--error-color);
+    font-weight: bold;
+}
+
+/* Error list styling */
+.error-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.error-list li {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    background-color: rgba(220, 53, 69, 0.1);
+    border-left: 3px solid var(--error-color);
+    border-radius: 0 5px 5px 0;
+}
+
+/* Note list styling */
+.note-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.note-list li {
+    padding: 0.5rem;
+    margin-bottom: 0.5rem;
+    background-color: rgba(40, 167, 69, 0.1);
+    border-left: 3px solid var(--success-color);
+    border-radius: 0 5px 5px 0;
+}
+
+/* Corrected version styling */
+.corrected-version {
+    background-color: rgba(255, 193, 7, 0.1);
+    border: 1px dashed var(--warning-color);
+    border-radius: 5px;
+    padding: 1rem;
+    margin: 1rem 0;
+}
+
+/* Header styling with purple gradient */
+.purple-gradient {
+    background: linear-gradient(135deg, var(--purple-dark), var(--purple-primary));
+    color: white;
+    padding: 2rem 0;
+    border-radius: 0 0 20px 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+}
+
+/* Footer styling */
+.footer {
+    margin-top: 3rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid #333;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+/* Example addresses */
+.example-addresses {
+    font-family: 'Courier New', monospace;
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .purple-gradient h1 {
+        font-size: 1.8rem;
+    }
+    
+    .form-control-lg {
+        font-size: 1rem;
+    }
+}
+
+/* Animation for result appearance */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-panel {
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--darker-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--purple-primary);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--purple-dark);
+}

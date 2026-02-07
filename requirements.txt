@@ -1,0 +1,2 @@
+# Django web framework (use 4.x or 5.x as needed)
+Django>=4.2,<6
